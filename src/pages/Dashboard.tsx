@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
 
-export const Dashboard: React.FC<{ onSelectSection: (id: number) => void; onViewStats: () => void }> = ({ onSelectSection, onViewStats }) => {
+export const Dashboard: React.FC<{ onSelectSection: (id: number) => void; onViewStats: () => void; onSelectReview: (testNumber: number) => void }> = ({ onSelectSection, onViewStats, onSelectReview }) => {
   const [sections, setSections] = useState<any[]>([]);
   const [recommendations, setRecommendations] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -95,6 +95,52 @@ export const Dashboard: React.FC<{ onSelectSection: (id: number) => void; onView
                 style={{ marginTop: '20px', width: '100%', padding: '12px', background: '#3182ce', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem', transition: '0.2s' }}
               >
                 Έναρξη Ενότητας
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h2 style={{ color: '#2d3748', marginTop: '50px', marginBottom: '20px', fontSize: '1.75rem' }}>🔄 Επαναληπτικά Τεστ</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+        {[
+          { 
+            number: 1, 
+            title: 'Τεστ 1', 
+            description: 'Ιστορία & Μνημεία', 
+            color: '#3182ce',
+            image: 'https://th.bing.com/th/id/OIP.86bez_i4I_eehpHFuMipmAHaFj?w=212&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'
+          },
+          { 
+            number: 2, 
+            title: 'Τεστ 2', 
+            description: 'Εισβολή & Βαρώσια', 
+            color: '#e53e3e',
+            image: 'https://th.bing.com/th/id/OIP.Y2vP5vWnYm3ZLSrJ3O678wHaEU?w=269&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'
+          },
+          { 
+            number: 3, 
+            title: 'Τεστ 3', 
+            description: 'Όλες οι Ενότητες', 
+            color: '#38a169',
+            image: 'https://th.bing.com/th/id/OIP.xm__6xLHnfJGX59dAmoHBQHaFj?w=245&h=184&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'
+          },
+        ].map((test) => (
+          <div key={test.number} style={{ border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ 
+              height: '180px', 
+              backgroundImage: `url(${test.image})`, 
+              backgroundSize: 'cover', 
+              backgroundPosition: 'center' 
+            }} />
+            <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <h3 style={{ color: '#1a202c', margin: '0 0 8px 0', fontSize: '1.3rem' }}>{test.title}</h3>
+              <p style={{ color: '#4a5568', margin: '0 0 20px 0', fontSize: '0.95rem' }}>{test.description}</p>
+              <button 
+                onClick={() => onSelectReview(test.number)}
+                style={{ width: '100%', padding: '12px', background: test.color, color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem', transition: '0.2s' }}
+              >
+                Έναρξη Τεστ
               </button>
             </div>
           </div>

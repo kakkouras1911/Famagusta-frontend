@@ -29,12 +29,13 @@ export const api = {
     getById: (id: string | number) => request(`/sections/${id}`),
   },
   quizzes: {
-    getBySection: (sectionId: string | number) => request(`/quizzes/sections/${sectionId}/quizzes`),
-    submitAnswer: (quizId: number, answer: string) => request('/quizzes/answers', {
+  getBySection: (sectionId: string | number, difficulty: string = 'easy') => 
+  request(`/quizzes/sections/${sectionId}/quizzes?difficulty=${difficulty}`),    submitAnswer: (quizId: number, answer: string) => request('/quizzes/answers', {
       method: 'POST',
       body: JSON.stringify({ quizId, answer })
     }),
     getReview: () => request('/quizzes/review'),
+    getReviewTest: (testNumber: number) => request(`/quizzes/review/${testNumber}`),
   },
   progress: {
     getStats: () => request('/progress/stats'),
@@ -42,4 +43,5 @@ export const api = {
   adaptive: {
     getRecommendations: () => request('/adaptive/recommendations'),
   }
+  
 };

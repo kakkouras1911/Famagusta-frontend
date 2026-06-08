@@ -6,6 +6,7 @@ import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { SectionView } from './pages/SectionView';
 import { Profile } from './pages/Profile';
+import { ReviewTest } from './pages/ReviewTest';
 
 // Component για προστασία των σελίδων (αν δεν είναι συνδεδεμένος, τον πετάει στο /login)
 const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -89,6 +90,14 @@ export default function App() {
             </ProtectedRoute>
           } />
 
+          <Route path="/review/:testNumber" element={
+          <ProtectedRoute>
+            <NavigationLayout>
+              <ReviewTestWrapper />
+            </NavigationLayout>
+          </ProtectedRoute>
+        } />
+
           {/* Fallback για οποιοδήποτε λάθος URL */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -116,9 +125,16 @@ const DashboardWrapper = () => {
   return (
     <Dashboard 
       onSelectSection={(id) => navigate(`/section/${id}`)} 
-      onViewStats={() => navigate('/stats')} 
+      onViewStats={() => navigate('/stats')}
+      onSelectReview={(testNumber) => navigate(`/review/${testNumber}`)}
     />
   );
+};
+
+const ReviewTestWrapper = () => {
+  const { testNumber } = useParams<{ testNumber: string }>();
+  const navigate = useNavigate();
+  return <ReviewTest testNumber={Number(testNumber)} onBack={() => navigate('/dashboard')} />;
 };
 
 const ProfileWrapper = () => {
