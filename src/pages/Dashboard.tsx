@@ -5,8 +5,11 @@ export const Dashboard: React.FC<{ onSelectSection: (id: number) => void; onView
   const [sections, setSections] = useState<any[]>([]);
   const [recommendations, setRecommendations] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const getSectionImage = (title: string): string => {
-  const cleanTitle = title?.trim();
+  const getSectionImage = (section: any): string => {
+  if (section.imageUrl) {
+    return section.imageUrl;
+  }
+  const cleanTitle = section.title?.trim();
   if (cleanTitle === "Αμμόχωστος μέσα στους αιώνες") {
     return "https://www.in.gr/wp-content/uploads/2019/08/paraliako-me_6.jpg";
   }
@@ -73,17 +76,17 @@ export const Dashboard: React.FC<{ onSelectSection: (id: number) => void; onView
         </div>
       )}
 
-      <h2 style={{ color: '#2d3748', marginBottom: '20px', fontSize: '1.75rem' }}>📚 Εκπαιδευτικές Ενότητες</h2>
+      <h2 style={{ color: '#2d3748', marginBottom: '20px', fontSize: '1.75rem' }}> Εκπαιδευτικές Ενότητες</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))', gap: '25px' }}>
         {sections.map((section) => (
           <div key={section.id} style={{ border: '1px solid #e2e8f0', borderRadius: '12px', background: '#fff', overflow: 'hidden', boxShadow: '0 4px 15px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column' }}>
             
-            <div style={{ 
-              height: '180px', 
-              backgroundImage: `url(${getSectionImage(section.title)})`, 
-              backgroundSize: 'cover', 
-              backgroundPosition: 'center' 
-            }} />
+        <div style={{ 
+          height: '180px', 
+          backgroundImage: `url(${getSectionImage(section)})`, 
+          backgroundSize: 'cover', 
+          backgroundPosition: 'center' 
+        }} />
             
             <div style={{ padding: '20px', flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>

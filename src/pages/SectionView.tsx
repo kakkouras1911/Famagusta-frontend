@@ -268,7 +268,7 @@ export const SectionView: React.FC<{ sectionId: number; onBack: () => void }> = 
                   onClick={() => loadQuizzes('medium')}
                   style={{ padding: '12px 30px', background: '#d69e2e', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer' }}
                 >
-                  🔥 Δοκίμασε Medium
+                   Δοκίμασε το μέτριο επίπεδο
                 </button>
               )}
               {currentDifficulty === 'easy' && score < 60 && (
@@ -284,7 +284,7 @@ export const SectionView: React.FC<{ sectionId: number; onBack: () => void }> = 
                   onClick={() => loadQuizzes('hard')}
                   style={{ padding: '12px 30px', background: '#e53e3e', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer' }}
                 >
-                  💪 Δοκίμασε Hard
+                   Δοκίμασε το δύσκολο επίπεδο
                 </button>
               )}
               {currentDifficulty === 'medium' && score < 80 && (
@@ -292,7 +292,7 @@ export const SectionView: React.FC<{ sectionId: number; onBack: () => void }> = 
                   onClick={() => loadQuizzes('medium')}
                   style={{ padding: '12px 30px', background: '#3182ce', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer' }}
                 >
-                  🔄 Ξαναπροσπάθησε
+                   Ξαναπροσπάθησε
                 </button>
               )}
               {currentDifficulty === 'hard' && (
@@ -300,7 +300,7 @@ export const SectionView: React.FC<{ sectionId: number; onBack: () => void }> = 
                   onClick={() => loadQuizzes('hard')}
                   style={{ padding: '12px 30px', background: '#3182ce', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer' }}
                 >
-                  🔄 Ξαναπροσπάθησε
+                   Ξαναπροσπάθησε
                 </button>
               )}
               <button

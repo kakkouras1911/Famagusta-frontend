@@ -64,7 +64,7 @@ export const ReviewTest: React.FC<{ testNumber: number; onBack: () => void }> = 
       </button>
 
       <div style={{ background: '#1a202c', padding: '30px', borderRadius: '16px', marginBottom: '30px', color: 'white' }}>
-        <h1 style={{ margin: 0, fontSize: '2rem' }}>📝 {testTitles[testNumber]}</h1>
+        <h1 style={{ margin: 0, fontSize: '2rem' }}> {testTitles[testNumber]}</h1>
         <p style={{ margin: '10px 0 0 0', color: '#cbd5e0' }}>Απάντησε σε όλες τις ερωτήσεις για να δεις το αποτέλεσμά σου.</p>
       </div>
 

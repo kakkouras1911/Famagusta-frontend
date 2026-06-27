@@ -9,6 +9,7 @@ async function request(endpoint: string, options: RequestInit = {}) {
     ...options.headers,
   };
 
+  
   const response = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
   
   if (!response.ok) {
@@ -42,6 +43,15 @@ export const api = {
   },
   adaptive: {
     getRecommendations: () => request('/adaptive/recommendations'),
-  }
+  },
+  admin: {
+  createSection: (data: any) => request('/admin/section', {
+    method: 'POST',
+    body: JSON.stringify(data)
+  }),
+  deleteSection: (id: number) => request(`/admin/section/${id}`, {
+    method: 'DELETE'
+  }),
+},
   
 };

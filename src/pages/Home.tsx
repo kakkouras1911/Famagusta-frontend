@@ -10,7 +10,7 @@ export const Home: React.FC<HomeProps> = ({ onEnter }) => {
     <div
       style={{
         minHeight: '100vh',
-        backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.75)), url(https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80)',
+        backgroundImage: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.75)), url(https://upload.wikimedia.org/wikipedia/commons/0/07/Varosha_utsikt.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
@@ -24,7 +24,7 @@ export const Home: React.FC<HomeProps> = ({ onEnter }) => {
       {/* Μίνι Navbar για το Home */}
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 40px', background: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(10px)' }}>
         <div style={{ fontSize: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          📍 <span>Famagusta Smart Tour</span>
+          📍 <span>Famagusta: History, Culture & Heritage</span>
         </div>
         <button 
           onClick={onEnter} 
@@ -47,20 +47,20 @@ export const Home: React.FC<HomeProps> = ({ onEnter }) => {
         {/* Πλούσιο Μενού / Πλεονεκτήματα */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px', marginTop: '20px' }}>
           <div style={cardStyle}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}>📚</div>
+            <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}></div>
             <h3 style={{  marginBottom: '10px', color: '#ff9800' }}>Εκπαιδευτικό Υλικό</h3>
             <p style={{ fontSize: '0.95rem', color: '#ddd', lineHeight: '1.5' }}>Πλοηγηθείτε σε ενότητες γεμάτες ιστορικές λεπτομέρειες, σπάνιο φωτογραφικό υλικό και πληροφορίες για την πολιτιστική κληρονομιά.</p>
           </div>
 
           <div style={cardStyle}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}>🧠</div>
+            <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}></div>
             <h3 style={{marginBottom: '10px', color: '#2196f3' }}>Προσαρμοστική Μάθηση</h3>
             <p style={{ fontSize: '0.95rem', color: '#ddd', lineHeight: '1.5' }}>Ο έξυπνος αλγόριθμος αναλύει τις απαντήσεις σας και σας προτείνει μια μοναδική, εξατομικευμένη διαδρομή μάθησης.</p>
           </div>
 
           <div style={cardStyle}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}>🏆</div>
-            <h3 style={{marginBottom: '10px', color: '#4caf50' }}>Έξυπνα Quiz</h3>
+            <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}></div>
+            <h3 style={{marginBottom: '10px', color: '#4caf50' }}> Quiz</h3>
             <p style={{ fontSize: '0.95rem', color: '#ddd', lineHeight: '1.5' }}>Αξιολογήστε τις γνώσεις σας, δείτε αναλυτικές επεξηγήσεις σε κάθε ερώτηση και παρακολουθήστε τα στατιστικά προόδου σας.</p>
           </div>
         </div>
@@ -88,7 +88,7 @@ export const Home: React.FC<HomeProps> = ({ onEnter }) => {
 
       {/* Footer */}
       <footer style={{ textAlign: 'center', padding: '20px', background: 'rgba(0,0,0,0.5)', fontSize: '0.9rem', color: '#aaa' }}>
-        © 2026 Famagusta Smart Tourism Platform • Σχεδιάστηκε για την Εκπαιδευτική Τεχνολογία
+        © 2026 Famagusta: History, Culture & Heritage
       </footer>
     </div>
   );

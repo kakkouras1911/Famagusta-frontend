@@ -7,6 +7,7 @@ import { Dashboard } from './pages/Dashboard';
 import { SectionView } from './pages/SectionView';
 import { Profile } from './pages/Profile';
 import { ReviewTest } from './pages/ReviewTest';
+import { AdminPanel } from './pages/AdminPanel';
 
 // Component για προστασία των σελίδων (αν δεν είναι συνδεδεμένος, τον πετάει στο /login)
 const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -33,19 +34,27 @@ const NavigationLayout: React.FC<{ children: React.ReactElement }> = ({ children
           style={{ fontWeight: 'bold', fontSize: '1.2rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
           onClick={() => navigate('/dashboard')}
         >
-          📍 Famagusta Smart Tour
+          📍 Famagusta: History, Culture & Heritage
         </span>
         {user && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <span style={{ fontSize: '0.95rem', color: '#cbd5e0' }}>👋 Γεια σου, <strong>{user.name}</strong></span>
-            <button 
-              onClick={() => { logout(); navigate('/'); }} 
-              style={{ padding: '8px 16px', background: '#e53e3e', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+          <span style={{ fontSize: '0.95rem', color: '#cbd5e0' }}> Γεια σου, <strong>{user.name}</strong></span>
+          {user.role === 'ADMIN' && (
+            <button
+              onClick={() => navigate('/admin')}
+              style={{ padding: '8px 16px', background: '#d69e2e', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}
             >
-              Αποσύνδεση
+               Admin
             </button>
-          </div>
-        )}
+          )}
+          <button 
+            onClick={() => { logout(); navigate('/'); }} 
+            style={{ padding: '8px 16px', background: '#e53e3e', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}
+          >
+            Αποσύνδεση
+          </button>
+        </div>
+      )}
       </nav>
 
       {/* Εδώ εμφανίζεται η εκάστοτε σελίδα */}
@@ -86,6 +95,14 @@ export default function App() {
             <ProtectedRoute>
               <NavigationLayout>
                 <ProfileWrapper />
+              </NavigationLayout>
+            </ProtectedRoute>
+          } />
+
+          <Route path="/admin" element={
+            <ProtectedRoute>
+              <NavigationLayout>
+                <AdminPanelWrapper />
               </NavigationLayout>
             </ProtectedRoute>
           } />
@@ -140,4 +157,9 @@ const ReviewTestWrapper = () => {
 const ProfileWrapper = () => {
   const navigate = useNavigate();
   return <Profile onBack={() => navigate('/dashboard')} />;
+};
+
+const AdminPanelWrapper = () => {
+  const navigate = useNavigate();
+  return <AdminPanel onBack={() => navigate('/dashboard')} />;
 };

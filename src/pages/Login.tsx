@@ -33,7 +33,7 @@ export const Login: React.FC = () => {
     }}>
       <div style={{ maxWidth: '420px', width: '100%', padding: '35px', background: 'white', borderRadius: '16px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}>
         <h2 style={{  textAlign: 'center', color: '#2d3748', marginBottom: '25px', fontSize: '1.6rem' }}>
-          {isRegister ? '📝 Εγγραφή στην Πλατφόρμα' : '🔑 Σύνδεση Χρήστη'}
+          {isRegister ? ' Εγγραφή στην Πλατφόρμα' : ' Σύνδεση Χρήστη'}
         </h2>
         
         {error && <p style={{ color: '#e53e3e', background: '#fff5f5', padding: '10px', borderRadius: '6px', textAlign: 'center', fontSize: '0.9rem', border: '1px solid #fed7d7' }}>{error}</p>}

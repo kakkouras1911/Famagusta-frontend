@@ -30,19 +30,19 @@ export const Profile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '40px' }}>
         
         <div style={{ ...statCardStyle, borderTop: '4px solid #4299e1' }}>
-          <div style={{ fontSize: '1.8rem', marginBottom: '5px' }}>📝</div>
+          <div style={{ fontSize: '1.8rem', marginBottom: '5px' }}></div>
           <h4 style={{ color: '#718096', margin: '0 0 10px 0', fontWeight: '500' }}>Συνολικές Προσπάθειες</h4>
           <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#2d3748', margin: 0 }}>{stats?.totalAttempts || 0}</p>
         </div>
 
         <div style={{ ...statCardStyle, borderTop: '4px solid #48bb78', background: '#f0fff4' }}>
-          <div style={{ fontSize: '1.8rem', marginBottom: '5px' }}>📈</div>
+          <div style={{ fontSize: '1.8rem', marginBottom: '5px' }}></div>
           <h4 style={{ color: '#2f855a', margin: '0 0 10px 0', fontWeight: '500' }}>Ποσοστό Επιτυχίας</h4>
           <p style={{ fontSize: '2.2rem', fontWeight: 'bold', color: '#38a169', margin: 0 }}>{stats?.successRate || 0}%</p>
         </div>
 
         <div style={{ ...statCardStyle, borderTop: '4px solid #ed8936' }}>
-          <div style={{ fontSize: '1.8rem', marginBottom: '5px' }}>🏆</div>
+          <div style={{ fontSize: '1.8rem', marginBottom: '5px' }}></div>
           <h4 style={{ color: '#718096', margin: '0 0 10px 0', fontWeight: '500' }}>Ολοκληρωμένες Ενότητες</h4>
           <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#2d3748', margin: 0 }}>{stats?.completedSections || 0}</p>
         </div>
@@ -51,7 +51,7 @@ export const Profile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       {/* Ενότητα Λαθών (Σημεία που Χρειάζονται Προσοχή) */}
       <h3 style={{ color: '#2d3748', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        ⚠️ Σημεία που Χρειάζονται Προσοχή (Λάθη)
+           Σημεία που Χρειάζονται Προσοχή (Λάθη)
       </h3>
       
       {stats?.wrongAnswers && stats.wrongAnswers.length > 0 ? (
@@ -91,7 +91,7 @@ export const Profile: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       ) : (
         <div style={{ background: '#f0fff4', border: '1px solid #c6f6d5', padding: '20px', borderRadius: '12px', textAlign: 'center' }}>
           <p style={{ color: '#38a169', fontWeight: 'bold', margin: 0, fontSize: '1.1rem' }}>
-            🌟 Φανταστική δουλειά! Δεν έχετε κάνει κανένα λάθος μέχρι στιγμής!
+             Φανταστική δουλειά! Δεν έχετε κάνει κανένα λάθος μέχρι στιγμής!
           </p>
         </div>
       )}
